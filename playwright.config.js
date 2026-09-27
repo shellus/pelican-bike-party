@@ -10,7 +10,7 @@ export default defineConfig({
     screenshot: 'only-on-failure', trace: 'retain-on-failure',
   },
   webServer: {
-    command: 'node server.js --dev', url: 'http://127.0.0.1:4179/api/health',
+    command: 'node server.js', url: 'http://127.0.0.1:4179/api/health',
     env: { PORT: '4179', HOST: '127.0.0.1' }, reuseExistingServer: false,
   },
 });

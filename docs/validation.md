@@ -10,7 +10,7 @@ npm run test:browser
 node scripts/load-test.mjs --seconds=30
 ```
 
-物理与服务器测试使用独立进程内世界、临时端口和合成玩家，不写实际存档。浏览器测试启动独立本机服务，覆盖桌面、触屏与两个真实浏览器会话。Playwright 使用本机 Chrome；没有 Chrome 的环境先安装浏览器并调整测试 channel。
+物理与服务器测试使用独立进程内世界、临时端口和合成玩家，不写实际存档。浏览器测试使用先前构建的 `dist/`，启动独立本机生产服务，覆盖桌面、触屏与两个真实浏览器会话。Playwright 使用本机 Chrome；没有 Chrome 的环境先安装浏览器并调整测试 channel。
 
 ## 验证内容
 

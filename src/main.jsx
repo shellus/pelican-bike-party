@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/zcool-kuaile';
+import './title-font.css';
 import App from './App.jsx';
 import './styles.css';
 

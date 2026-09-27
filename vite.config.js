@@ -5,8 +5,12 @@ export default defineConfig({
   build: {
     target: 'es2022',
     rollupOptions: {
+      onwarn(warning, warn) {
+        if (warning.code === 'MODULE_LEVEL_DIRECTIVE' && warning.message.includes('use client')) return;
+        warn(warning);
+      },
       output: {
-        manualChunks: { three: ['three'], react: ['react', 'react-dom'], controls: ['@radix-ui/react-dialog'] },
+        manualChunks: { three: ['three'], controls: ['@radix-ui/react-dialog'] },
       },
     },
   },
