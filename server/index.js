@@ -192,7 +192,7 @@ export function createGameServer({
         session = result.session;
         clearTimeout(handshakeTimer);
         send(socket, {
-          t: 'welcome', id: session.id, token: session.token,
+          t: 'welcome', id: session.id, token: session.token, resumed: result.resumed,
           profile: profileOf(session.player), world: publicWorld(),
           challenge: challenge.publicState(), chat: chat.map((entry) => ({ ...entry })),
         });

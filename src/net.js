@@ -23,19 +23,33 @@ export function createClient({ onState = () => {}, onEvent = () => {} } = {}) {
   };
   let ws = null, retryTimer = null, handshakeTimer = null, pingTimer = null;
   let retryCount = 0, stopped = true, seq = 0, generation = 0, lastInput = 0;
+  let profileTimer = null, pendingProfile = null, lastProfileAt = 0;
   const emit = patch => { state = { ...state, ...patch }; onState(state); };
   const url = () => `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/ws`;
   function send(type, payload = {}) {
     if (type === 'profile') {
-      emit({ profile: { ...state.profile, ...payload } });
-      saveStorage(PROFILE_KEY, state.profile);
+      if (state.status !== 'connected') {
+        emit({ profile: { ...state.profile, ...payload } });
+        saveStorage(PROFILE_KEY, state.profile);
+        return true;
+      }
+      pendingProfile = { ...state.profile, ...pendingProfile, ...payload };
+      clearTimeout(profileTimer);
+      profileTimer = setTimeout(() => {
+        if (ws?.readyState !== WebSocket.OPEN || !pendingProfile) return;
+        const { name, species, color } = pendingProfile;
+        pendingProfile = null;
+        lastProfileAt = Date.now();
+        ws.send(JSON.stringify({ t: 'profile', name, species, color }));
+      }, Math.max(0, 1100 - (Date.now() - lastProfileAt)));
+      return true;
     }
     if (ws?.readyState !== WebSocket.OPEN) return false;
     ws.send(JSON.stringify({ t: type, ...payload }));
     return true;
   }
   function clearTimers() {
-    clearTimeout(retryTimer); clearTimeout(handshakeTimer); clearInterval(pingTimer);
+    clearTimeout(retryTimer); clearTimeout(handshakeTimer); clearInterval(pingTimer); clearTimeout(profileTimer);
     retryTimer = handshakeTimer = pingTimer = null;
   }
   function open() {
@@ -46,7 +60,7 @@ export function createClient({ onState = () => {}, onEvent = () => {} } = {}) {
     ws = socket;
     const current = () => myGeneration === generation && !stopped;
     handshakeTimer = setTimeout(() => { if (current()) socket.close(); }, 9000);
-    socket.onopen = () => { if (current()) socket.send(JSON.stringify({ t: 'hello', token })); };
+    socket.onopen = () => { if (current()) socket.send(JSON.stringify({ t: 'hello', ...(token ? { token } : {}) })); };
     socket.onmessage = ({ data }) => {
       if (!current()) return;
       let message;
@@ -56,11 +70,15 @@ export function createClient({ onState = () => {}, onEvent = () => {} } = {}) {
         token = message.token; saveStorage(IDENTITY_KEY, token);
         seq = Math.max(seq, message.world?.players?.find(p => p.id === message.id)?.ackSeq || 0);
         // An explicit profile edit made before entering wins over a newly generated guest profile.
-        const profile = { ...message.profile, ...state.profile, id: message.id };
+        const desiredProfile = { ...state.profile, ...pendingProfile };
+        const profile = { ...message.profile, id: message.id };
         emit({ status: 'connected', id: message.id, profile, world: message.world,
           online: message.world?.players?.filter(p => p.connected !== false).length || 1,
           challenge: message.challenge || emptyChallenge(), chat: message.chat || [], error: null });
-        send('profile', { name: profile.name, species: profile.species, color: profile.color });
+        if (message.resumed) lastProfileAt = Date.now();
+        if (['name', 'species', 'color'].some(key => desiredProfile[key] !== profile[key])) {
+          send('profile', desiredProfile);
+        }
         clearInterval(pingTimer);
         pingTimer = setInterval(() => send('ping', { at: Date.now() }), 4000);
       } else if (message.t === 'snapshot') {
