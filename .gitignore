@@ -7,6 +7,7 @@ test-results/
 playwright-report/
 .worktrees/
 .impeccable/mocks/
+.impeccable/review/
 .impeccable/config.local.json
 README.local.md
 *.log
