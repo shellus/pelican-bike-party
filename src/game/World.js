@@ -167,7 +167,7 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
   function setSnapshot(next, myId) {
     if (disposed || !next) return;
     const now = performance.now(); localId = myId || localId; snapshot = next;
-    island.setSnapshot(next);
+    island.setSnapshot(next, localId);
     const ids = new Set();
     for (const player of next.players || []) {
       ids.add(player.id);
