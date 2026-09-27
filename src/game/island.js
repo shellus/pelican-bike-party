@@ -43,7 +43,7 @@ function treeBatches(scene, mat, random) {
   const positions = OBSTACLES.filter(o => o.kind === 'tree').map(o => ({ ...o, s: 1.05 + random() * 0.6, kind: random() }));
   const excluded = [[0, 0, 16], [-19, -7, 8], [23, 21, 16], [28, -2, 10], [48, -25, 6], [0, -31, 5]];
   const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.35, 3.2, 6), mat(C.bark), positions.length);
-  const canopy = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2, 1), mat('#69a98a'), positions.length * 2);
+  const canopy = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2, 1), mat('#ffffff'), positions.length * 2);
   const matrix = new THREE.Object3D();
   positions.forEach(({ x, z, s, kind }, i) => {
     const y = groundHeight(x, z);
@@ -56,7 +56,7 @@ function treeBatches(scene, mat, random) {
   });
   for (const item of [trunk, canopy]) { item.castShadow = true; item.receiveShadow = true; item.instanceMatrix.needsUpdate = true; scene.add(item); }
 
-  const blooms = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.24, 0), mat(C.coral), 200);
+  const blooms = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.24, 0), mat('#ffffff'), 200);
   let used = 0;
   for (let i = 0; i < 1000 && used < 200; i++) {
     const x = (random() - 0.5) * 111, z = (random() - 0.5) * 87;
@@ -116,7 +116,12 @@ function addFountain(parent, mat) {
 function addCafe(parent, mat) {
   const cafe = new THREE.Group(); cafe.position.set(-19, groundHeight(-19, -7), -7); parent.add(cafe);
   box(cafe, mat('#f4eee0'), 0, 2.1, 0, 9, 4.2, 6);
-  const roof = cylinder(cafe, mat(C.coral), 0, 4.5, 0, 6.2, 6.2, 1.7, 3); roof.rotation.z = Math.PI / 2; roof.rotation.y = Math.PI / 2; roof.scale.set(0.62, 0.95, 1.1);
+  const roofGeometry = new THREE.BufferGeometry();
+  roofGeometry.setAttribute('position', new THREE.Float32BufferAttribute([
+    -5, 4.15, -3.6, 5, 4.15, -3.6, -5, 5.85, 0, 5, 5.85, 0, -5, 4.15, 3.6, 5, 4.15, 3.6,
+  ], 3));
+  roofGeometry.setIndex([0, 2, 1, 1, 2, 3, 2, 4, 3, 3, 4, 5, 0, 4, 2, 1, 3, 5]); roofGeometry.computeVertexNormals();
+  mesh(cafe, roofGeometry, mat(C.coral, { side: THREE.DoubleSide }));
   box(cafe, mat(C.dark), -1.7, 2, 3.02, 3.3, 2.1, 0.08); box(cafe, mat('#aad9db'), -1.7, 2.1, 3.1, 2.9, 1.7, 0.06);
   box(cafe, mat('#be835d'), 2, 1.4, 3.1, 1.6, 2.8, 0.12);
   for (let i = 0; i < 8; i++) {
@@ -195,7 +200,7 @@ export function createIsland(scene, mat) {
   const root = new THREE.Group(); scene.add(root); const random = seededRandom();
   const sea = mesh(root, new THREE.PlaneGeometry(1800, 1800), mat(C.sea, { roughness: 0.42 }), 0, -0.55, 0); sea.rotation.x = -Math.PI / 2; sea.castShadow = false;
   const sand = cylinder(root, mat(C.sand), 0, -0.28, 0, 1, 1.02, 0.56, 128); sand.scale.set(WORLD.radiusX, 1, WORLD.radiusZ); sand.castShadow = false;
-  const ground = mesh(root, terrainGeometry(WORLD.radiusX - 4, WORLD.radiusZ - 4, 0), mat('#ffffff', { vertexColors: true })); ground.castShadow = false;
+  const ground = mesh(root, terrainGeometry(WORLD.radiusX - 4, WORLD.radiusZ - 4, 0.018), mat('#ffffff', { vertexColors: true })); ground.castShadow = false;
   mesh(root, roadRibbon(48, 35, 9.5, 0.048), mat(C.cream, { side: THREE.DoubleSide })).castShadow = false;
   mesh(root, roadRibbon(48, 35, 8.8, 0.065), mat(C.road, { side: THREE.DoubleSide })).castShadow = false;
   const dashes = new THREE.InstancedMesh(new THREE.BoxGeometry(1.25, 0.035, 0.17), mat(C.cream), 90), dummy = new THREE.Object3D();
