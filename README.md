@@ -2,6 +2,8 @@
 
 最多十人共处的紧凑 3D 骑行游乐岛。无需注册，点击开骑；自由探索、跳台、推球、聊天和自愿环岛挑战。不设计成长、解锁、赛季或付费属性。
 
+源码仓库：[shellus/pelican-bike-party](https://github.com/shellus/pelican-bike-party)。公开源码不等同于已部署在线游戏。
+
 ## 启动
 
 需要 Node.js 22.12 或更新版本。
