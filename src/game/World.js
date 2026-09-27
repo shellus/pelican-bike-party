@@ -185,11 +185,13 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
   }
   function setMode(nextMode) {
     if (disposed) return;
-    mode = nextMode === 'play' ? 'play' : 'preview'; overview = false; clearInput();
+    const next = nextMode === 'play' ? 'play' : 'preview';
+    if (next === mode) return;
+    mode = next; overview = false; clearInput();
     previewRider.setVisible(mode === 'preview' && !snapshot?.players?.length);
     if (mode === 'play') { sound.unlock(); canvas.focus({ preventScroll: true }); }
   }
-  function setProfile(profile) {
+  function setProfile(profile = {}) {
     if (disposed) return;
     const signature = JSON.stringify([profile?.name, profile?.species, profile?.color]);
     if (signature === previewSignature) return;
