@@ -82,7 +82,12 @@ export function createRider(scene, player, mat, { preview = false } = {}) {
     beam(leg, animal, [0, 0, 0], [0, -0.57, 0.22], 0.13);
     sphere(leg, mat(C.cream), 0, -0.64, 0.31, 0.19, [0.75, 0.56, 1.3]);
   }
-  const nameTag = label(player.name || '海岛骑手', { width: 5.8, height: 1.05, fontSize: 37, background: preview ? '#ffffff00' : '#fffaf0' });
+  const displayedName = `${player.name || '海岛骑手'}${player.connected === false ? ' · 暂离' : ''}`;
+  const nameTag = label(displayedName, {
+    width: Math.min(8, 4.6 + [...displayedName].length * 0.3), height: 1.15, fontSize: 62,
+    color: player.connected === false ? '#607b7e' : C.dark,
+    background: preview ? '#ffffff00' : player.connected === false ? '#e8ece8' : '#fffaf0',
+  });
   nameTag.position.y = species === 'rabbit' ? 5.1 : 4.5; root.add(nameTag); nameTag.visible = !preview;
   const shadow = mesh(scene, new THREE.CircleGeometry(1.12, 24), new THREE.MeshBasicMaterial({ color: '#315568', transparent: true, opacity: 0.16, depthWrite: false }), 0, 0.04, 0);
   shadow.rotation.x = -Math.PI / 2; shadow.castShadow = false; shadow.receiveShadow = false; shadow.scale.set(0.8, 1.55, 1);

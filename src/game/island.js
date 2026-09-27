@@ -3,7 +3,7 @@ import { WORLD, CHECKPOINTS, FEATHERS, OBSTACLES, groundHeight, isOnRoad } from 
 import { PALETTE as C, mesh, box, sphere, cylinder, beam, label, seededRandom } from './geometry.js';
 
 function terrainGeometry(rx, rz, heightOffset = 0) {
-  const verts = [], colors = [], indices = [], rings = 32, sides = 144;
+  const verts = [], colors = [], indices = [], rings = 64, sides = 256;
   const a = new THREE.Color(C.grass), b = new THREE.Color('#b7d88a');
   for (let r = 0; r <= rings; r++) for (let s = 0; s <= sides; s++) {
     const angle = s / sides * Math.PI * 2, t = r / rings;
@@ -25,15 +25,22 @@ function terrainGeometry(rx, rz, heightOffset = 0) {
   return geo;
 }
 
-function roadRibbon(rx, rz, width, offset = 0.07, segments = 240) {
+export function roadRibbon(rx, rz, width, offset = 0.095, segments = 320) {
   const p = [], indices = [];
+  const across = 24, stride = across + 1;
   for (let i = 0; i <= segments; i++) {
     const a = i / segments * Math.PI * 2;
-    for (const edge of [-1, 1]) {
-      const x = (rx + edge * width / 2) * Math.cos(a), z = (rz + edge * width / 2) * Math.sin(a);
+    // Sample across the carriageway as well as around it. A two-vertex strip
+    // bridges over the hill's curvature and lets the wider shoulder pierce it.
+    for (let j = 0; j <= across; j++) {
+      const edge = j / across - 0.5;
+      const x = (rx + edge * width) * Math.cos(a), z = (rz + edge * width) * Math.sin(a);
       p.push(x, groundHeight(x, z) + offset, z);
+      if (i < segments && j < across) {
+        const n = i * stride + j;
+        indices.push(n, n + stride, n + 1, n + 1, n + stride, n + stride + 1);
+      }
     }
-    if (i < segments) { const n = i * 2; indices.push(n, n + 2, n + 1, n + 1, n + 2, n + 3); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
   g.setIndex(indices); g.computeVertexNormals(); return g;
@@ -201,12 +208,17 @@ export function createIsland(scene, mat) {
   const sea = mesh(root, new THREE.PlaneGeometry(1800, 1800), mat(C.sea, { roughness: 0.42 }), 0, -0.55, 0); sea.rotation.x = -Math.PI / 2; sea.castShadow = false;
   const sand = cylinder(root, mat(C.sand), 0, -0.28, 0, 1, 1.02, 0.56, 128); sand.scale.set(WORLD.radiusX, 1, WORLD.radiusZ); sand.castShadow = false;
   const ground = mesh(root, terrainGeometry(WORLD.radiusX - 4, WORLD.radiusZ - 4, 0.018), mat('#ffffff', { vertexColors: true })); ground.castShadow = false;
-  mesh(root, roadRibbon(48, 35, 9.5, 0.048), mat(C.cream, { side: THREE.DoubleSide })).castShadow = false;
-  mesh(root, roadRibbon(48, 35, 8.8, 0.065), mat(C.road, { side: THREE.DoubleSide })).castShadow = false;
+  mesh(root, roadRibbon(48, 35, 9.5, 0.06), mat(C.cream, { side: THREE.DoubleSide })).castShadow = false;
+  mesh(root, roadRibbon(48, 35, 8.8, 0.095), mat(C.road, { side: THREE.DoubleSide })).castShadow = false;
   const dashes = new THREE.InstancedMesh(new THREE.BoxGeometry(1.25, 0.035, 0.17), mat(C.cream), 90), dummy = new THREE.Object3D();
+  const tangent = new THREE.Vector3(), normal = new THREE.Vector3(), acrossRoad = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), dashRotation = new THREE.Matrix4();
   for (let i = 0; i < 90; i++) {
     const a = i / 90 * Math.PI * 2, x = Math.cos(a) * 48, z = Math.sin(a) * 35;
-    dummy.position.set(x, groundHeight(x, z) + 0.095, z); dummy.rotation.y = -Math.atan2(35 * Math.cos(a), -48 * Math.sin(a)); dummy.updateMatrix(); dashes.setMatrixAt(i, dummy.matrix);
+    tangent.set(-48 * Math.sin(a), 0, 35 * Math.cos(a)).normalize();
+    tangent.y = groundHeight(x + tangent.x * 0.5, z + tangent.z * 0.5) - groundHeight(x - tangent.x * 0.5, z - tangent.z * 0.5);
+    tangent.normalize(); acrossRoad.crossVectors(tangent, up).normalize(); normal.crossVectors(acrossRoad, tangent).normalize();
+    dummy.quaternion.setFromRotationMatrix(dashRotation.makeBasis(tangent, normal, acrossRoad));
+    dummy.position.set(x, groundHeight(x, z) + 0.125, z); dummy.updateMatrix(); dashes.setMatrixAt(i, dummy.matrix);
   }
   dashes.instanceMatrix.needsUpdate = true; root.add(dashes);
   // Short paths make the gathering point visibly connected to the ring road.
