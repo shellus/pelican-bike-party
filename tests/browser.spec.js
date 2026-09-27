@@ -18,6 +18,8 @@ test('desktop: one-click entry, real two-player movement, profile, chat, challen
   const state = observe(page);
   await page.goto('/');
   await expect(page.getByRole('button', { name: '开始骑行' })).toBeEnabled();
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(700);
   await page.screenshot({ path: 'test-results/desktop-preview.png' });
   await page.getByRole('button', { name: '开始骑行' }).click();
   await expect(page.getByRole('button', { name: '加入挑战', exact: true })).toBeVisible();
@@ -71,6 +73,8 @@ test('mobile: portrait fits, touch controls work, profile dialog stays reachable
   try {
     await page.goto('http://127.0.0.1:4179/');
     await expect(page.getByRole('button', { name: '开始骑行' })).toBeEnabled();
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(700);
     await page.screenshot({ path: 'test-results/mobile-preview.png' });
     await page.getByRole('button', { name: '开始骑行' }).tap();
     await expect(page.getByRole('group', { name: '拖动摇杆控制骑行方向' })).toBeVisible();
@@ -78,9 +82,10 @@ test('mobile: portrait fits, touch controls work, profile dialog stays reachable
     const start = { x: state.me().x, z: state.me().z };
     const joystick = page.getByRole('group', { name: '拖动摇杆控制骑行方向' });
     const box = await joystick.boundingBox();
-    await joystick.dispatchEvent('pointerdown', { pointerId: 1, pointerType: 'touch', clientX: box.x + box.width * 0.8, clientY: box.y + box.height / 2 });
+    const touch = await context.newCDPSession(page);
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x + box.width * 0.8, y: box.y + box.height / 2 }] });
     await page.waitForTimeout(800);
-    await joystick.dispatchEvent('pointerup', { pointerId: 1, pointerType: 'touch' });
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect.poll(() => Math.hypot(state.me().x - start.x, state.me().z - start.z)).toBeGreaterThan(2);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     expect(overflow).toBe(false);
