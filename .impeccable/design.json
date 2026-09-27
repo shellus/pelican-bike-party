@@ -1,0 +1,736 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-27T07:23:17Z",
+  "title": "Design System: 鹈鹕骑行派对",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "深绿墨色",
+        "tonalRamp": [
+          "oklch(0.1500 0.04258 188.17)",
+          "oklch(0.2643 0.04258 188.17)",
+          "oklch(0.3786 0.04258 188.17)",
+          "oklch(0.4929 0.04258 188.17)",
+          "oklch(0.6071 0.04258 188.17)",
+          "oklch(0.7214 0.04258 188.17)",
+          "oklch(0.8357 0.04258 188.17)",
+          "oklch(0.9500 0.04258 188.17)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "灰绿文字",
+        "tonalRamp": [
+          "oklch(0.1500 0.03790 179.07)",
+          "oklch(0.2643 0.03790 179.07)",
+          "oklch(0.3786 0.03790 179.07)",
+          "oklch(0.4929 0.03790 179.07)",
+          "oklch(0.6071 0.03790 179.07)",
+          "oklch(0.7214 0.03790 179.07)",
+          "oklch(0.8357 0.03790 179.07)",
+          "oklch(0.9500 0.03790 179.07)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "奶油表面",
+        "tonalRamp": [
+          "oklch(0.1500 0.02110 85.94)",
+          "oklch(0.2643 0.02110 85.94)",
+          "oklch(0.3786 0.02110 85.94)",
+          "oklch(0.4929 0.02110 85.94)",
+          "oklch(0.6071 0.02110 85.94)",
+          "oklch(0.7214 0.02110 85.94)",
+          "oklch(0.8357 0.02110 85.94)",
+          "oklch(0.9500 0.02110 85.94)"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "明亮表面",
+        "tonalRamp": [
+          "oklch(0.1500 0.00945 93.57)",
+          "oklch(0.2643 0.00945 93.57)",
+          "oklch(0.3786 0.00945 93.57)",
+          "oklch(0.4929 0.00945 93.57)",
+          "oklch(0.6071 0.00945 93.57)",
+          "oklch(0.7214 0.00945 93.57)",
+          "oklch(0.8357 0.00945 93.57)",
+          "oklch(0.9500 0.00945 93.57)"
+        ]
+      },
+      "surface-quiet": {
+        "role": "neutral",
+        "displayName": "静表面",
+        "tonalRamp": [
+          "oklch(0.1500 0.02249 106.82)",
+          "oklch(0.2643 0.02249 106.82)",
+          "oklch(0.3786 0.02249 106.82)",
+          "oklch(0.4929 0.02249 106.82)",
+          "oklch(0.6071 0.02249 106.82)",
+          "oklch(0.7214 0.02249 106.82)",
+          "oklch(0.8357 0.02249 106.82)",
+          "oklch(0.9500 0.02249 106.82)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "草灰边线",
+        "tonalRamp": [
+          "oklch(0.1500 0.02699 125.65)",
+          "oklch(0.2643 0.02699 125.65)",
+          "oklch(0.3786 0.02699 125.65)",
+          "oklch(0.4929 0.02699 125.65)",
+          "oklch(0.6071 0.02699 125.65)",
+          "oklch(0.7214 0.02699 125.65)",
+          "oklch(0.8357 0.02699 125.65)",
+          "oklch(0.9500 0.02699 125.65)"
+        ]
+      },
+      "orange": {
+        "role": "primary",
+        "displayName": "珊瑚橙",
+        "tonalRamp": [
+          "oklch(0.1500 0.16674 41.39)",
+          "oklch(0.2643 0.16674 41.39)",
+          "oklch(0.3786 0.16674 41.39)",
+          "oklch(0.4929 0.16674 41.39)",
+          "oklch(0.6071 0.16674 41.39)",
+          "oklch(0.7214 0.16674 41.39)",
+          "oklch(0.8357 0.16674 41.39)",
+          "oklch(0.9500 0.16674 41.39)"
+        ]
+      },
+      "orange-hover": {
+        "role": "primary",
+        "displayName": "明亮珊瑚橙",
+        "tonalRamp": [
+          "oklch(0.1500 0.15932 42.16)",
+          "oklch(0.2643 0.15932 42.16)",
+          "oklch(0.3786 0.15932 42.16)",
+          "oklch(0.4929 0.15932 42.16)",
+          "oklch(0.6071 0.15932 42.16)",
+          "oklch(0.7214 0.15932 42.16)",
+          "oklch(0.8357 0.15932 42.16)",
+          "oklch(0.9500 0.15932 42.16)"
+        ]
+      },
+      "orange-ink": {
+        "role": "primary",
+        "displayName": "动作深棕",
+        "tonalRamp": [
+          "oklch(0.1500 0.06346 42.76)",
+          "oklch(0.2643 0.06346 42.76)",
+          "oklch(0.3786 0.06346 42.76)",
+          "oklch(0.4929 0.06346 42.76)",
+          "oklch(0.6071 0.06346 42.76)",
+          "oklch(0.7214 0.06346 42.76)",
+          "oklch(0.8357 0.06346 42.76)",
+          "oklch(0.9500 0.06346 42.76)"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "叶绿",
+        "tonalRamp": [
+          "oklch(0.1500 0.09447 157.80)",
+          "oklch(0.2643 0.09447 157.80)",
+          "oklch(0.3786 0.09447 157.80)",
+          "oklch(0.4929 0.09447 157.80)",
+          "oklch(0.6071 0.09447 157.80)",
+          "oklch(0.7214 0.09447 157.80)",
+          "oklch(0.8357 0.09447 157.80)",
+          "oklch(0.9500 0.09447 157.80)"
+        ]
+      },
+      "sky": {
+        "role": "tertiary",
+        "displayName": "天空底色",
+        "tonalRamp": [
+          "oklch(0.1500 0.08613 210.85)",
+          "oklch(0.2643 0.08613 210.85)",
+          "oklch(0.3786 0.08613 210.85)",
+          "oklch(0.4929 0.08613 210.85)",
+          "oklch(0.6071 0.08613 210.85)",
+          "oklch(0.7214 0.08613 210.85)",
+          "oklch(0.8357 0.08613 210.85)",
+          "oklch(0.9500 0.08613 210.85)"
+        ]
+      },
+      "overlay": {
+        "role": "neutral",
+        "displayName": "绿调遮罩",
+        "tonalRamp": [
+          "oklch(0.1500 0.04258 188.17 / 0.4314)",
+          "oklch(0.2643 0.04258 188.17 / 0.4314)",
+          "oklch(0.3786 0.04258 188.17 / 0.4314)",
+          "oklch(0.4929 0.04258 188.17 / 0.4314)",
+          "oklch(0.6071 0.04258 188.17 / 0.4314)",
+          "oklch(0.7214 0.04258 188.17 / 0.4314)",
+          "oklch(0.8357 0.04258 188.17 / 0.4314)",
+          "oklch(0.9500 0.04258 188.17 / 0.4314)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "海蓝焦点",
+        "tonalRamp": [
+          "oklch(0.1500 0.07833 214.17)",
+          "oklch(0.2643 0.07833 214.17)",
+          "oklch(0.3786 0.07833 214.17)",
+          "oklch(0.4929 0.07833 214.17)",
+          "oklch(0.6071 0.07833 214.17)",
+          "oklch(0.7214 0.07833 214.17)",
+          "oklch(0.8357 0.07833 214.17)",
+          "oklch(0.9500 0.07833 214.17)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "夜色 · 深绿墨色",
+        "tonalRamp": [
+          "oklch(0.1500 0.02671 97.62)",
+          "oklch(0.2643 0.02671 97.62)",
+          "oklch(0.3786 0.02671 97.62)",
+          "oklch(0.4929 0.02671 97.62)",
+          "oklch(0.6071 0.02671 97.62)",
+          "oklch(0.7214 0.02671 97.62)",
+          "oklch(0.8357 0.02671 97.62)",
+          "oklch(0.9500 0.02671 97.62)"
+        ]
+      },
+      "dark-ink-muted": {
+        "role": "neutral",
+        "displayName": "夜色 · 灰绿文字",
+        "tonalRamp": [
+          "oklch(0.1500 0.02835 167.67)",
+          "oklch(0.2643 0.02835 167.67)",
+          "oklch(0.3786 0.02835 167.67)",
+          "oklch(0.4929 0.02835 167.67)",
+          "oklch(0.6071 0.02835 167.67)",
+          "oklch(0.7214 0.02835 167.67)",
+          "oklch(0.8357 0.02835 167.67)",
+          "oklch(0.9500 0.02835 167.67)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "夜色 · 奶油表面",
+        "tonalRamp": [
+          "oklch(0.1500 0.04031 208.07)",
+          "oklch(0.2643 0.04031 208.07)",
+          "oklch(0.3786 0.04031 208.07)",
+          "oklch(0.4929 0.04031 208.07)",
+          "oklch(0.6071 0.04031 208.07)",
+          "oklch(0.7214 0.04031 208.07)",
+          "oklch(0.8357 0.04031 208.07)",
+          "oklch(0.9500 0.04031 208.07)"
+        ]
+      },
+      "dark-surface-raised": {
+        "role": "neutral",
+        "displayName": "夜色 · 明亮表面",
+        "tonalRamp": [
+          "oklch(0.1500 0.04369 204.48)",
+          "oklch(0.2643 0.04369 204.48)",
+          "oklch(0.3786 0.04369 204.48)",
+          "oklch(0.4929 0.04369 204.48)",
+          "oklch(0.6071 0.04369 204.48)",
+          "oklch(0.7214 0.04369 204.48)",
+          "oklch(0.8357 0.04369 204.48)",
+          "oklch(0.9500 0.04369 204.48)"
+        ]
+      },
+      "dark-surface-quiet": {
+        "role": "neutral",
+        "displayName": "夜色 · 静表面",
+        "tonalRamp": [
+          "oklch(0.1500 0.04450 202.03)",
+          "oklch(0.2643 0.04450 202.03)",
+          "oklch(0.3786 0.04450 202.03)",
+          "oklch(0.4929 0.04450 202.03)",
+          "oklch(0.6071 0.04450 202.03)",
+          "oklch(0.7214 0.04450 202.03)",
+          "oklch(0.8357 0.04450 202.03)",
+          "oklch(0.9500 0.04450 202.03)"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "夜色 · 草灰边线",
+        "tonalRamp": [
+          "oklch(0.1500 0.03697 208.51)",
+          "oklch(0.2643 0.03697 208.51)",
+          "oklch(0.3786 0.03697 208.51)",
+          "oklch(0.4929 0.03697 208.51)",
+          "oklch(0.6071 0.03697 208.51)",
+          "oklch(0.7214 0.03697 208.51)",
+          "oklch(0.8357 0.03697 208.51)",
+          "oklch(0.9500 0.03697 208.51)"
+        ]
+      },
+      "dark-orange": {
+        "role": "primary",
+        "displayName": "夜色 · 珊瑚橙",
+        "tonalRamp": [
+          "oklch(0.1500 0.14875 44.29)",
+          "oklch(0.2643 0.14875 44.29)",
+          "oklch(0.3786 0.14875 44.29)",
+          "oklch(0.4929 0.14875 44.29)",
+          "oklch(0.6071 0.14875 44.29)",
+          "oklch(0.7214 0.14875 44.29)",
+          "oklch(0.8357 0.14875 44.29)",
+          "oklch(0.9500 0.14875 44.29)"
+        ]
+      },
+      "dark-orange-hover": {
+        "role": "primary",
+        "displayName": "夜色 · 明亮珊瑚橙",
+        "tonalRamp": [
+          "oklch(0.1500 0.13030 43.68)",
+          "oklch(0.2643 0.13030 43.68)",
+          "oklch(0.3786 0.13030 43.68)",
+          "oklch(0.4929 0.13030 43.68)",
+          "oklch(0.6071 0.13030 43.68)",
+          "oklch(0.7214 0.13030 43.68)",
+          "oklch(0.8357 0.13030 43.68)",
+          "oklch(0.9500 0.13030 43.68)"
+        ]
+      },
+      "dark-green": {
+        "role": "secondary",
+        "displayName": "夜色 · 叶绿",
+        "tonalRamp": [
+          "oklch(0.1500 0.08618 148.69)",
+          "oklch(0.2643 0.08618 148.69)",
+          "oklch(0.3786 0.08618 148.69)",
+          "oklch(0.4929 0.08618 148.69)",
+          "oklch(0.6071 0.08618 148.69)",
+          "oklch(0.7214 0.08618 148.69)",
+          "oklch(0.8357 0.08618 148.69)",
+          "oklch(0.9500 0.08618 148.69)"
+        ]
+      },
+      "dark-sky": {
+        "role": "tertiary",
+        "displayName": "夜色 · 天空底色",
+        "tonalRamp": [
+          "oklch(0.1500 0.03431 217.56)",
+          "oklch(0.2643 0.03431 217.56)",
+          "oklch(0.3786 0.03431 217.56)",
+          "oklch(0.4929 0.03431 217.56)",
+          "oklch(0.6071 0.03431 217.56)",
+          "oklch(0.7214 0.03431 217.56)",
+          "oklch(0.8357 0.03431 217.56)",
+          "oklch(0.9500 0.03431 217.56)"
+        ]
+      },
+      "dark-overlay": {
+        "role": "neutral",
+        "displayName": "夜色 · 绿调遮罩",
+        "tonalRamp": [
+          "oklch(0.1500 0.03600 232.04 / 0.651)",
+          "oklch(0.2643 0.03600 232.04 / 0.651)",
+          "oklch(0.3786 0.03600 232.04 / 0.651)",
+          "oklch(0.4929 0.03600 232.04 / 0.651)",
+          "oklch(0.6071 0.03600 232.04 / 0.651)",
+          "oklch(0.7214 0.03600 232.04 / 0.651)",
+          "oklch(0.8357 0.03600 232.04 / 0.651)",
+          "oklch(0.9500 0.03600 232.04 / 0.651)"
+        ]
+      },
+      "dark-focus": {
+        "role": "secondary",
+        "displayName": "夜色 · 海蓝焦点",
+        "tonalRamp": [
+          "oklch(0.1500 0.07435 197.97)",
+          "oklch(0.2643 0.07435 197.97)",
+          "oklch(0.3786 0.07435 197.97)",
+          "oklch(0.4929 0.07435 197.97)",
+          "oklch(0.6071 0.07435 197.97)",
+          "oklch(0.7214 0.07435 197.97)",
+          "oklch(0.8357 0.07435 197.97)",
+          "oklch(0.9500 0.07435 197.97)"
+        ]
+      },
+      "world-grass": {
+        "role": "tertiary",
+        "displayName": "岛屿草地",
+        "tonalRamp": [
+          "oklch(0.1500 0.12017 129.35)",
+          "oklch(0.2643 0.12017 129.35)",
+          "oklch(0.3786 0.12017 129.35)",
+          "oklch(0.4929 0.12017 129.35)",
+          "oklch(0.6071 0.12017 129.35)",
+          "oklch(0.7214 0.12017 129.35)",
+          "oklch(0.8357 0.12017 129.35)",
+          "oklch(0.9500 0.12017 129.35)"
+        ]
+      },
+      "world-grass-dark": {
+        "role": "tertiary",
+        "displayName": "草地阴面",
+        "tonalRamp": [
+          "oklch(0.1500 0.10648 141.75)",
+          "oklch(0.2643 0.10648 141.75)",
+          "oklch(0.3786 0.10648 141.75)",
+          "oklch(0.4929 0.10648 141.75)",
+          "oklch(0.6071 0.10648 141.75)",
+          "oklch(0.7214 0.10648 141.75)",
+          "oklch(0.8357 0.10648 141.75)",
+          "oklch(0.9500 0.10648 141.75)"
+        ]
+      },
+      "world-sand": {
+        "role": "tertiary",
+        "displayName": "沙色岸线",
+        "tonalRamp": [
+          "oklch(0.1500 0.07778 83.16)",
+          "oklch(0.2643 0.07778 83.16)",
+          "oklch(0.3786 0.07778 83.16)",
+          "oklch(0.4929 0.07778 83.16)",
+          "oklch(0.6071 0.07778 83.16)",
+          "oklch(0.7214 0.07778 83.16)",
+          "oklch(0.8357 0.07778 83.16)",
+          "oklch(0.9500 0.07778 83.16)"
+        ]
+      },
+      "world-sea": {
+        "role": "tertiary",
+        "displayName": "青蓝海水",
+        "tonalRamp": [
+          "oklch(0.1500 0.09938 207.86)",
+          "oklch(0.2643 0.09938 207.86)",
+          "oklch(0.3786 0.09938 207.86)",
+          "oklch(0.4929 0.09938 207.86)",
+          "oklch(0.6071 0.09938 207.86)",
+          "oklch(0.7214 0.09938 207.86)",
+          "oklch(0.8357 0.09938 207.86)",
+          "oklch(0.9500 0.09938 207.86)"
+        ]
+      },
+      "world-road": {
+        "role": "tertiary",
+        "displayName": "蓝灰道路",
+        "tonalRamp": [
+          "oklch(0.1500 0.04046 233.42)",
+          "oklch(0.2643 0.04046 233.42)",
+          "oklch(0.3786 0.04046 233.42)",
+          "oklch(0.4929 0.04046 233.42)",
+          "oklch(0.6071 0.04046 233.42)",
+          "oklch(0.7214 0.04046 233.42)",
+          "oklch(0.8357 0.04046 233.42)",
+          "oklch(0.9500 0.04046 233.42)"
+        ]
+      },
+      "world-cream": {
+        "role": "tertiary",
+        "displayName": "奶油设施",
+        "tonalRamp": [
+          "oklch(0.1500 0.03564 89.44)",
+          "oklch(0.2643 0.03564 89.44)",
+          "oklch(0.3786 0.03564 89.44)",
+          "oklch(0.4929 0.03564 89.44)",
+          "oklch(0.6071 0.03564 89.44)",
+          "oklch(0.7214 0.03564 89.44)",
+          "oklch(0.8357 0.03564 89.44)",
+          "oklch(0.9500 0.03564 89.44)"
+        ]
+      },
+      "world-coral": {
+        "role": "tertiary",
+        "displayName": "珊瑚设施",
+        "tonalRamp": [
+          "oklch(0.1500 0.14404 39.74)",
+          "oklch(0.2643 0.14404 39.74)",
+          "oklch(0.3786 0.14404 39.74)",
+          "oklch(0.4929 0.14404 39.74)",
+          "oklch(0.6071 0.14404 39.74)",
+          "oklch(0.7214 0.14404 39.74)",
+          "oklch(0.8357 0.14404 39.74)",
+          "oklch(0.9500 0.14404 39.74)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "入口展示标题",
+        "purpose": "仅用于入口 h1；本地子集随标题文字生成。"
+      },
+      "headline": {
+        "displayName": "面板标题",
+        "purpose": "选角、设置与帮助面板的标题。"
+      },
+      "body": {
+        "displayName": "说明正文",
+        "purpose": "面板与连接说明；聊天和帮助采用各自已实现行高。"
+      },
+      "field": {
+        "displayName": "字段输入",
+        "purpose": "昵称输入文字。"
+      },
+      "label": {
+        "displayName": "字段标签",
+        "purpose": "字段名称与主要短标签。"
+      },
+      "action": {
+        "displayName": "主要行动",
+        "purpose": "通用主按钮，开骑与提交按钮有尺寸变体。"
+      },
+      "speed": {
+        "displayName": "即时速度",
+        "purpose": "速度数字采用 tabular-nums。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow",
+        "value": "0 12px 36px #193d3829",
+        "purpose": "浅色临时面板、聊天、连接提示。"
+      },
+      {
+        "name": "small-shadow",
+        "value": "0 4px 14px #193d381c",
+        "purpose": "浅色 HUD 与图标按钮。"
+      },
+      {
+        "name": "dark-shadow",
+        "value": "0 12px 36px #061c2b66",
+        "purpose": "深色临时面板。"
+      },
+      {
+        "name": "dark-small-shadow",
+        "value": "0 4px 14px #061c2b33",
+        "purpose": "深色 HUD 与图标按钮。"
+      },
+      {
+        "name": "primary-action",
+        "value": "0 6px 18px #9d4c2524",
+        "purpose": "主按钮暖影；弹窗提交变体移除此阴影。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "primary-background",
+        "value": "background .15s",
+        "purpose": "主按钮悬停背景变化。"
+      },
+      {
+        "name": "icon-background",
+        "value": "background .16s",
+        "purpose": "图标按钮背景变化。"
+      },
+      {
+        "name": "toggle-thumb",
+        "value": "transform .16s",
+        "purpose": "开关滑块位置变化。"
+      },
+      {
+        "name": "energy",
+        "value": "transform .12s linear",
+        "purpose": "冲刺能量条变化。"
+      },
+      {
+        "name": "arrive",
+        "value": ".5s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "游戏 HUD 从 opacity .7 / blur(2px) 到 opacity 1 / blur(0)。"
+      },
+      {
+        "name": "loading-spin",
+        "value": "1s linear infinite",
+        "purpose": "加载状态图标旋转。"
+      },
+      {
+        "name": "reduced-duration",
+        "value": ".01ms",
+        "purpose": "系统减少动态偏好或 data-reduced-motion=true 时的 CSS 动画与过渡时长；动画迭代一次。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-entry",
+        "value": "(min-width: 1500px)"
+      },
+      {
+        "name": "compact-desktop",
+        "value": "(max-width: 1000px)"
+      },
+      {
+        "name": "mobile",
+        "value": "(max-width: 760px)"
+      },
+      {
+        "name": "touch-controls",
+        "value": "(pointer: coarse), (max-width: 760px)"
+      },
+      {
+        "name": "wide-touch",
+        "value": "(pointer: coarse) and (min-width: 761px)"
+      },
+      {
+        "name": "short-landscape",
+        "value": "(max-height: 560px) and (min-width: 600px)"
+      },
+      {
+        "name": "narrow-mobile",
+        "value": "(max-width: 370px)"
+      }
+    ],
+    "themeMapping": {
+      "selector": ":root[data-theme=\"dark\"]",
+      "tokenPrefix": "dark-",
+      "runtimeVariableRule": "dark-ink 对应 --ink，其他 dark-* 同理；orange-ink 在两主题共用。",
+      "worldPaletteRule": "world-* 对应 geometry.js 材质输入，不直接随 CSS 主题切换。"
+    },
+    "focus": {
+      "value": "3px solid var(--focus)",
+      "offset": "4px",
+      "exceptions": "聊天输入 outline-offset 为 0。"
+    },
+    "previewNotes": [
+      "派生 OKLCH tonalRamp 仅供色板预览，保持源色相与色度；浏览器按可显示色域呈现，不是新增运行时 token。",
+      "片段引用 CSS 变量并附浅色 fallback；在应用根节点下可继承晴日或夜色主题。",
+      "片段是展示用 HTML/CSS，不绑定发送消息、主题切换或游戏输入事件。",
+      "当前紧凑工具按钮尺寸不代表通用触屏可访问性下限。"
+    ],
+    "sourceEvidence": [
+      "src/styles.css",
+      "src/ui/primitives.jsx",
+      "src/ui/dialogs.jsx",
+      "src/ui/SocialPanel.jsx",
+      "src/ui/TouchControls.jsx",
+      "src/ui/Challenge.jsx",
+      "src/game/geometry.js",
+      "src/game/World.js",
+      "src/App.jsx",
+      "src/title-font.css",
+      ".impeccable/surfaces/src-app-jsx.md"
+    ]
+  },
+  "components": [
+    {
+      "name": "开始骑行主按钮",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "现有开骑变体；保留动作图标、较大尺寸、悬停、焦点和禁用状态。",
+      "html": "<button type=\"button\" class=\"ds-primary ds-start\"><svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/></svg><span>开始骑行</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-primary{font-family:\"Microsoft YaHei\",\"PingFang SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:15px 22px;border-radius:14px;background:var(--orange,#f47745);color:var(--orange-ink,#492313);font-size:16px;font-weight:800;box-shadow:0 6px 18px #9d4c2524;transition:background .15s}.ds-primary>svg{flex-shrink:0}.ds-start{min-height:65px;min-width:232px;justify-content:flex-start;font-size:21px;padding-inline:23px}.ds-start>svg:last-child{margin-left:auto}.ds-primary:focus-visible{outline:3px solid var(--focus,#176a7a);outline-offset:4px}.ds-primary:disabled{opacity:.52;cursor:not-allowed}.ds-primary:not(:disabled):active{transform:translateY(1px)}.ds-primary:hover:not(:disabled){background:var(--orange-hover,#ff8756)}@media(max-width:760px){.ds-start{min-height:57px;min-width:215px;font-size:19px}}"
+    },
+    {
+      "name": "重试次按钮",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "连接提示中的墨色动作按钮；悬停降低透明度。",
+      "html": "<button type=\"button\" class=\"ds-secondary\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/></svg>重新连接</button>",
+      "css": ".ds-secondary{font-family:\"Microsoft YaHei\",\"PingFang SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.ds-secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:10px 14px;background:var(--ink,#173c39);color:var(--surface,#fff8e9);border-radius:9px;font-size:12px;font-weight:600}.ds-secondary:focus-visible{outline:3px solid var(--focus,#176a7a);outline-offset:4px}.ds-secondary:disabled{opacity:.52;cursor:not-allowed}.ds-secondary:not(:disabled):active{transform:translateY(1px)}.ds-secondary:hover:not(:disabled){opacity:.85}"
+    },
+    {
+      "name": "图标按钮",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "俯瞰动作的基础图标按钮；aria-pressed 或 aria-expanded 为 true 时使用橙色选中背景。",
+      "html": "<button type=\"button\" class=\"ds-icon\" aria-label=\"俯瞰小岛 (M)\" title=\"俯瞰小岛 (M)\" aria-pressed=\"false\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z\"/><path d=\"M9 3v15\"/><path d=\"M15 6v15\"/></svg></button>",
+      "css": ".ds-icon{font-family:\"Microsoft YaHei\",\"PingFang SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.ds-icon{display:inline-flex;align-items:center;justify-content:center;position:relative;width:42px;height:42px;padding:0;border-radius:13px;background:var(--surface,#fff8e9);color:var(--ink,#173c39);box-shadow:var(--small-shadow,0 4px 14px #193d381c);transition:background .16s}.ds-icon:focus-visible{outline:3px solid var(--focus,#176a7a);outline-offset:4px}.ds-icon:disabled{opacity:.52;cursor:not-allowed}.ds-icon:not(:disabled):active{transform:translateY(1px)}.ds-icon:hover:not(:disabled){background:var(--surface-raised,#fffdf6)}.ds-icon[aria-pressed=\"true\"],.ds-icon[aria-expanded=\"true\"]{background:var(--orange,#f47745);color:var(--orange-ink,#492313)}"
+    },
+    {
+      "name": "昵称输入",
+      "kind": "input",
+      "refersTo": "input-nickname",
+      "description": "角色面板真实输入与字数说明；原实现没有单独的 hover 状态，键盘焦点使用外框。",
+      "html": "<label class=\"ds-label\" for=\"ds-nickname\">你的名字 <span>最多 12 个字</span></label><input id=\"ds-nickname\" class=\"ds-input\" maxlength=\"12\" placeholder=\"留空，保留现在的名字\" autocomplete=\"nickname\">",
+      "css": ".ds-label,.ds-input{font-family:\"Microsoft YaHei\",\"PingFang SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;color:var(--ink,#173c39)}.ds-label{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:9px}.ds-label>span{font-weight:400;font-size:10px;color:var(--ink-muted,#496861)}.ds-input{display:block;width:100%;min-height:43px;border:1px solid var(--line,#d4dcc9);padding:10px 13px;border-radius:9px;font-size:13px;background:var(--surface,#fff8e9);caret-color:var(--ink,#173c39)}.ds-input::placeholder{color:var(--ink-muted,#496861);opacity:1}.ds-input:focus-visible{outline:3px solid var(--focus,#176a7a);outline-offset:4px}"
+    },
+    {
+      "name": "明暗分段选择",
+      "kind": "nav",
+      "refersTo": "segmented",
+      "description": "设置中的晴日/夜色选择；示例呈现当前按压状态，真正的主题切换由应用处理。原实现没有单独的 hover 色。",
+      "html": "<div class=\"ds-segmented\" aria-label=\"界面明暗\"><button type=\"button\" aria-pressed=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42\"/></svg>晴日</button><button type=\"button\" aria-pressed=\"false\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.464.402.807a6.25 6.25 0 0 0 8.268 8.268c.344-.215.83-.004.803.397\"/></svg>夜色</button></div>",
+      "css": ".ds-segmented>button{font-family:\"Microsoft YaHei\",\"PingFang SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.ds-segmented{display:inline-flex;padding:3px;background:var(--surface-quiet,#eeeedd);border-radius:8px;flex-shrink:0}.ds-segmented>button{display:inline-flex;align-items:center;gap:4px;padding:7px 8px;background:transparent;color:var(--ink-muted,#496861);font-size:11px;border-radius:6px}.ds-segmented>button[aria-pressed=\"true\"]{color:var(--ink,#173c39);background:var(--surface-raised,#fffdf6)}.ds-segmented>button:focus-visible{outline:3px solid var(--focus,#176a7a);outline-offset:4px}.ds-segmented>button:disabled{opacity:.52;cursor:not-allowed}.ds-segmented>button:not(:disabled):active{transform:translateY(1px)}@media(max-width:760px){.ds-segmented>button{padding-inline:6px;font-size:10px}}"
+    },
+    {
+      "name": "展开聊天面板",
+      "kind": "custom",
+      "refersTo": "social-panel",
+      "description": "使用真实空状态示意页签、消息区和发送槽，不编造玩家或聊天内容；静态片段不发送消息。",
+      "html": "<section class=\"ds-social\" aria-label=\"小岛聊天与骑手\"><div class=\"ds-social-heading\"><div class=\"ds-social-tabs\"><button type=\"button\" aria-pressed=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg>聊两句</button><button type=\"button\" aria-pressed=\"false\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/></svg>骑手 0</button></div><button type=\"button\" class=\"ds-social-close\" aria-label=\"收起聊天与骑手\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button></div><div class=\"ds-messages\" role=\"log\" aria-label=\"聊天消息\" aria-live=\"polite\" aria-relevant=\"additions\"><p class=\"ds-empty\">海风正在听。<br>和岛上的朋友打个招呼吧。</p></div><form class=\"ds-chat-form\"><input aria-label=\"聊天消息，最多 80 个字\" maxlength=\"80\" placeholder=\"说点什么…\"><button type=\"submit\" aria-label=\"发送消息\" disabled><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m22 2-7 20-4-9-9-4Z\"/><path d=\"M22 2 11 13\"/></svg></button></form></section>",
+      "css": ".ds-social,.ds-social button,.ds-social input{font-family:\"Microsoft YaHei\",\"PingFang SC\",\"Noto Sans CJK SC\",system-ui,sans-serif}.ds-social{width:305px;max-width:100%;background:var(--surface,#fff8e9);color:var(--ink,#173c39);box-shadow:var(--shadow,0 12px 36px #193d3829);border-radius:14px;overflow:hidden}.ds-social button{border:0;cursor:pointer;color:inherit;touch-action:manipulation}.ds-social-heading{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 0}.ds-social-tabs{display:flex;align-items:center;gap:5px}.ds-social-tabs>button{display:flex;gap:6px;align-items:center;padding:10px 8px;font-size:12px;color:var(--ink-muted,#496861);background:transparent;border-bottom:2px solid transparent}.ds-social-tabs>button[aria-pressed=\"true\"]{color:var(--ink,#173c39);border-bottom-color:var(--orange,#f47745);font-weight:700}.ds-social-close{display:inline-flex;align-items:center;justify-content:center;width:30px;height:32px;padding:0;border-radius:13px;background:var(--surface,#fff8e9);transition:background .16s}.ds-social-close:hover{background:var(--surface-raised,#fffdf6)}.ds-messages{height:160px;overflow-y:auto;padding:12px 16px 4px}.ds-empty{color:var(--ink-muted,#496861);font-size:12px;line-height:1.8;margin:18px 0}.ds-message{margin:0 0 13px;font-size:12px;line-height:1.55;overflow-wrap:anywhere}.ds-message strong{display:block;font-size:10px;margin-bottom:2px;font-weight:700;color:var(--green,#367e58)}.ds-message.ds-mine strong{color:var(--ink-muted,#496861)}.ds-chat-form{display:flex;align-items:center;margin:4px 12px 12px;background:var(--surface-quiet,#eeeedd);border-radius:8px}.ds-chat-form input{min-width:0;flex:1;border:0;background:transparent;padding:11px 12px;font-size:12px;color:var(--ink,#173c39);caret-color:var(--ink,#173c39)}.ds-chat-form input::placeholder{color:var(--ink-muted,#496861);opacity:1}.ds-chat-form>button{padding:11px;background:transparent;color:var(--ink,#173c39)}.ds-social button:focus-visible{outline:3px solid var(--focus,#176a7a);outline-offset:4px}.ds-social button:disabled{opacity:.52;cursor:not-allowed}.ds-social button:not(:disabled):active{transform:translateY(1px)}.ds-chat-form input:focus-visible{outline:3px solid var(--focus,#176a7a);outline-offset:0}@media(max-width:760px){.ds-social{width:280px}.ds-messages{height:142px}}"
+    },
+    {
+      "name": "触屏冲刺",
+      "kind": "button",
+      "refersTo": "touch-boost",
+      "description": "触屏动作中的强调圆形按钮；应用使用按住/释放输入，静态示例只展示按压反馈。",
+      "html": "<button type=\"button\" class=\"ds-touch-boost\" aria-label=\"按住冲刺\"><svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m13 2-3 8H4l7 12 3-8h6Z\"/></svg><span>冲刺</span></button>",
+      "css": ".ds-touch-boost{font-family:\"Microsoft YaHei\",\"PingFang SC\",\"Noto Sans CJK SC\",system-ui,sans-serif;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.ds-touch-boost{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;width:70px;height:70px;border-radius:50%;background:var(--orange,#f47745);color:var(--orange-ink,#492313);box-shadow:var(--small-shadow,0 4px 14px #193d381c);touch-action:none;user-select:none}.ds-touch-boost>span{font-size:9px}.ds-touch-boost:focus-visible{outline:3px solid var(--focus,#176a7a);outline-offset:4px}.ds-touch-boost:disabled{opacity:.52;cursor:not-allowed}.ds-touch-boost:active:not(:disabled){background:var(--orange-hover,#ff8756);transform:scale(.96)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "晴天海边模型游乐岛",
+    "overview": "世界由青蓝海水、草绿山丘、沙色岸线与低多边形设施组成，带有可触摸的模型体积。界面延续这组温暖、明快的颜色，用实色小面板和柔和阴影把操作从三维背景中分离。角色、自行车与道路承担主要的视觉信息，控件只在需要的位置出现。\n\n入口标题采用轻松的中文字形，游玩中的文字回到紧凑清晰的无衬线字体。珊瑚橙提示开骑、确认和冲刺；角色选择、聊天与设置延续同一套材料、圆角和状态表达。夜色主题保留这些关系，切换界面明暗并降低世界照明强度。",
+    "keyCharacteristics": [
+      "有面、有体积的低多边形世界，配合哑光材质与柔和投影。",
+      "深绿文字、奶油色表面、珊瑚橙动作色，夜色主题沿用相同语义。",
+      "图标与短文字组成紧凑控件，主要行动使用更明确的尺寸与字重。",
+      "临时面板按需展开，桌面与触屏为世界画面保留连续空间。"
+    ],
+    "rules": [
+      {
+        "name": "The 世界连续 Rule",
+        "body": "进入游戏、打开临时面板和切换主题时，保留同一座可游玩的三维世界；界面层承载控制与反馈。",
+        "section": "overview"
+      },
+      {
+        "name": "The 主题语义 Rule",
+        "body": "UI 引用语义变量；深色主题只替换变量值，不能在新控件里另外写一套硬编码浅色。角色配色和世界材质属于各自的调色板。",
+        "section": "colors"
+      },
+      {
+        "name": "The 状态双重表达 Rule",
+        "body": "选中状态同时保留 `aria-pressed` 或 `aria-checked` 与视觉变化；角色和自行车配色额外显示勾选标记，不能只靠颜色区分。",
+        "section": "colors"
+      },
+      {
+        "name": "The 标题限域 Rule",
+        "body": "展示字体只服务于入口标题；面板、聊天、状态和按钮继续使用正文家族。修改标题文字后由构建前脚本重新选择本地字体子集，不复制整套字体声明。",
+        "section": "typography"
+      },
+      {
+        "name": "The 操作避让 Rule",
+        "body": "触屏布局必须同时为方向、跳跃和冲刺保留操作空间；聊天、提示与仪表的位置随触屏和横屏条件调整，不能只缩小桌面画面。",
+        "section": "layout"
+      },
+      {
+        "name": "The 实体与界面分层 Rule",
+        "body": "用三维材料表达岛屿体积，用实色表面和柔影表达可点击控件；模态遮罩承担背景退后，不让界面装饰盖住道路与角色识别。",
+        "section": "elevation"
+      },
+      {
+        "name": "The 形状对应操作 Rule",
+        "body": "矩形控件承载文本选择与面板操作，圆形控件承载方向、颜色和触屏动作；沿用相同用途的形状，不根据单个图标临时换一套轮廓。",
+        "section": "shapes"
+      },
+      {
+        "name": "The 可见焦点 Rule",
+        "body": "按钮、链接、输入和可聚焦元素使用主题焦点色的 3px 外框，常规偏移 4px；聊天输入的焦点偏移为 0。保留键盘可见反馈，不能只保留鼠标悬停反馈。",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do 使用现有语义色变量，并同时核对晴日与夜色中的文字、表面、选中和焦点关系。",
+      "Do 保留低多边形材质、哑光表面和实体投影，让世界设施与道路可辨认。",
+      "Do 使用共用图标按钮与模态面板结构，保留中文动作名、可见焦点和真实禁用状态。",
+      "Do 同时检查桌面、触屏与矮横屏，确保聊天和提示避开方向及动作操作区。",
+      "Do 将角色、设置和聊天作为按需展开的临时面板，让点击开骑保持直接。"
+    ],
+    "donts": [
+      "Don't 添加等级、货币、成长、赛季或账号门槛，也不将角色选项做成待解锁状态。",
+      "Don't 用虚构在线数字、示例玩家或示例聊天冒充真实会话内容。",
+      "Don't 把世界材质色当作未经光照影响的屏幕色，或为界面主题另造地图配色来源。",
+      "Don't 将入口展示字体扩展到聊天、表单和持续变化的状态文本。",
+      "Don't 把现有紧凑按钮的尺寸声明为可访问性保证，或移除焦点及选中状态的非颜色线索。",
+      "Don't 把沿用头像写成已经核实外部分发许可的素材。"
+    ]
+  }
+}
