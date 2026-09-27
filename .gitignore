@@ -1,0 +1,15 @@
+node_modules/
+data/
+dist/
+art-inbox/
+art-ref/
+test-results/
+playwright-report/
+.worktrees/
+.impeccable/mocks/
+.impeccable/config.local.json
+README.local.md
+*.log
+.env
+.env.*
+!.env.example

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="build" content="__BUILD_VERSION__">
+<title>鹈鹕骑行派对 · Pelican Bike Party</title>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/phaser/phaser.min.js"></script>
+</head>
+<body>
+<div id="game-wrap"><div id="game-container"></div></div>
+<div id="banner">🎮 鹈鹕骑行派对 · WASD / 方向键骑行，撞到小伙伴会摔倒哦！</div>
+<div id="progress-panel">
+  <h3>🔨 开发进度 <button id="progress-toggle" type="button" title="收起">—</button></h3>
+  <div id="build-info">构建 <span id="build-ver">…</span> · 热更新已开启 ⚡</div>
+  <ul id="task-list"><li>加载中…</li></ul>
+</div>
+<button id="progress-fab" type="button" class="hidden" title="展开开发进度">🔨</button>
+<div id="loading" class="hidden">🚴 连接中…</div>
+<div id="entry-overlay" class="hidden">
+  <div class="entry-card">
+    <h1>🦤 鹈鹕骑行派对 🐊</h1>
+    <p class="entry-sub">起个名字，选好坐骑，一键开骑！</p>
+    <div class="field">
+      <label>名字</label>
+      <div class="name-row">
+        <input id="entry-name" maxlength="12" placeholder="输入名字" autocomplete="off">
+        <button id="entry-dice" type="button" title="换一个">🎲</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>物种</label>
+      <div class="species-row" id="entry-species"></div>
+    </div>
+    <div class="field">
+      <label>颜色</label>
+      <div class="color-row" id="entry-colors"></div>
+    </div>
+    <button id="entry-go" type="button">进入大厅 →</button>
+    <p class="entry-tip">身份会自动保存在本浏览器，下次打开直接进入，无需注册</p>
+  </div>
+</div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

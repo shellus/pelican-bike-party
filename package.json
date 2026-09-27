@@ -1,0 +1,1 @@
+{"dependencies":{"phaser":"^3.90.0","ws":"^8.18.0"},"description":"鹈鹕骑行派对 - 2D多人在线骑行游戏","name":"pelican-bike-party","private":true,"scripts":{"prod":"node server.js","start":"node --watch server.js"},"version":"0.1.0"}
