@@ -26,7 +26,9 @@ web
 
 ## Evidence on Hand
 
-现有代码为 Phaser 3 和 WebSocket 原型。`public/assets/riders/` 有八种角色静态图，`art-inbox/` 有环境素材。无线上运营或容量验证证据。
+当前实现使用 Three.js 三维世界、React 界面与服务端权威 WebSocket 模拟。`public/assets/riders/` 沿用八种角色头像，场景由代码生成；原 Phaser 原型保存在 Git 初始提交。
+
+本机验证覆盖物理与协议自动测试、桌面和触屏浏览器、十个真实客户端持续运行；不将本机结果作为公网延迟、真实手机性能或线上运营证据。验证方式及边界见 [验证文档](docs/validation.md)。
 
 ## Product Principles
 
