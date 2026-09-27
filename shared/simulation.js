@@ -136,7 +136,7 @@ export function stepWorld(world, inputs, dt = 1 / WORLD.tickRate, now = 0) {
 function stepBall(world, dt, now, events) {
   const b = world.ball;
   for (const p of world.players) {
-    if (p.y > 2.5) continue;
+    if (p.connected === false || p.y > 2.5) continue;
     let dx = b.x - p.x, dz = b.z - p.z, dist = Math.hypot(dx, dz);
     if (dist >= 1.8) continue;
     if (dist < 0.001) { dx = Math.sin(p.angle); dz = Math.cos(p.angle); dist = 1; }
