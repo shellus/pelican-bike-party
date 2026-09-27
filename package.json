@@ -1,1 +1,30 @@
-{"dependencies":{"phaser":"^3.90.0","ws":"^8.18.0"},"description":"鹈鹕骑行派对 - 2D多人在线骑行游戏","name":"pelican-bike-party","private":true,"scripts":{"prod":"node server.js","start":"node --watch server.js"},"version":"0.1.0"}
+{
+  "name": "pelican-bike-party",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "最多十人的紧凑开放世界骑行小游戏",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "start": "node server.js --dev",
+    "dev": "node server.js --dev",
+    "build": "vite build",
+    "prod": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "playwright test",
+    "check": "npm run test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource/zcool-kuaile": "^5.3.0",
+    "@radix-ui/react-dialog": "^1.1.23",
+    "lucide-react": "^0.468.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "three": "^0.186.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "vite": "^7.3.0"
+  }
+}
