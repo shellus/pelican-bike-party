@@ -100,6 +100,7 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
   const riders = new Map(), speech = new Map();
   let previewPlayer = createPlayer('__preview', { name: '你的海岛骑手', species: 'pelican', color: '#f47745' });
   let previewRider = createRider(scene, previewPlayer, mat, { preview: true });
+  let previewSignature = '';
 
   function size() {
     width = Math.max(1, container.clientWidth); height = Math.max(1, container.clientHeight);
@@ -114,8 +115,11 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
   function inputBlocked() {
     return !inputEnabled || !!document.activeElement?.closest?.(BLOCKED_TARGET) || !!document.querySelector('[role="dialog"][data-state="open"]');
   }
+  function inCountdown() {
+    return snapshot?.challenge?.phase === 'countdown' && snapshot.challenge.participants?.some(p => p.id === localId);
+  }
   function input() {
-    if (mode !== 'play' || document.hidden || inputBlocked()) return { ...ZERO };
+    if (mode !== 'play' || document.hidden || inputBlocked() || inCountdown()) return { ...ZERO };
     let x = touch.x + (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
     let z = touch.z + (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0);
     const length = Math.hypot(x, z); if (length > 1) { x /= length; z /= length; }
@@ -182,13 +186,16 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
   function setMode(nextMode) {
     if (disposed) return;
     mode = nextMode === 'play' ? 'play' : 'preview'; overview = false; clearInput();
-    previewRider.root.visible = mode === 'preview' && !snapshot?.players?.length;
+    previewRider.setVisible(mode === 'preview' && !snapshot?.players?.length);
     if (mode === 'play') { sound.unlock(); canvas.focus({ preventScroll: true }); }
   }
   function setProfile(profile) {
     if (disposed) return;
+    const signature = JSON.stringify([profile?.name, profile?.species, profile?.color]);
+    if (signature === previewSignature) return;
+    previewSignature = signature;
     previewRider.dispose(); previewPlayer = createPlayer('__preview', profile); previewRider = createRider(scene, previewPlayer, mat, { preview: true });
-    previewRider.root.visible = mode === 'preview' && !snapshot?.players?.length;
+    previewRider.setVisible(mode === 'preview' && !snapshot?.players?.length);
   }
   function setSettings(settings = {}) {
     if (disposed) return;
@@ -207,13 +214,16 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
   }
   function playEvent(event) {
     if (disposed || !event) return;
-    const player = riders.get(event.playerId)?.rendered || latestLocal;
+    const authorId = event.playerId || event.id;
+    const player = riders.get(authorId)?.rendered || latestLocal;
     const x = event.x ?? player?.x ?? 0, z = event.z ?? player?.z ?? 0;
     if (['pickup', 'bump', 'goal'].includes(event.type)) particles.emit(x, groundHeight(x, z) + 0.8, z, event.type === 'pickup' ? C.yellow : event.type === 'goal' ? C.coral : C.cream, event.type === 'goal' ? 32 : 12);
     if (event.type === 'bell' || event.type === 'emote' || event.type === 'chat') {
-      const id = event.playerId || '__event';
+      const id = authorId || '__event';
       if (speech.has(id)) { const old = speech.get(id); scene.remove(old.sprite); old.sprite.material.map.dispose(); old.sprite.material.dispose(); }
-      const text = event.type === 'bell' ? '叮铃铃 ♪' : event.type === 'emote' ? event.emoji || event.emote || '你好呀 ✨' : event.text || event.message || '';
+      const emotes = { wave: '👋 你好呀', heart: '❤️ 比心', laugh: '😆 哈哈哈', wow: '✨ 好厉害', cheer: '🎉 好耶', go: '🚲 一起骑', love: '❤️ 比心', gg: '👏 漂亮', hello: '👋 你好呀', happy: '😄 开心' };
+      const emoteValue = event.emoji || event.emote;
+      const text = event.type === 'bell' ? '叮铃铃 ♪' : event.type === 'emote' ? emotes[emoteValue] || (/^[a-z_]+$/i.test(emoteValue || '') ? '✨ 一起玩吧' : emoteValue || '👋 你好呀') : event.text || event.message || '';
       const sprite = label(String(text).slice(0, 36), { width: Math.min(12, 4 + String(text).length * 0.24), height: 1.4, fontSize: 34, background: '#fff6d9' });
       scene.add(sprite); speech.set(id, { sprite, expires: performance.now() + 3800, x, z });
     }
@@ -225,7 +235,10 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
     const dt = Math.min(0.05, Math.max(0.001, (now - (previousTime || now - 16.7)) / 1000)); previousTime = now;
     const t = now / 1000;
     const controls = input();
-    if (mode === 'play' && predicted) stepPlayer(predicted, controls, dt);
+    if (mode === 'play' && predicted) {
+      if (inCountdown() && latestLocal) Object.assign(predicted, latestLocal, { vx: 0, vy: 0, vz: 0, _jumpDown: false });
+      else stepPlayer(predicted, controls, dt);
+    }
     sendElapsed += dt;
     if (mode === 'play' && sendElapsed >= 0.05) { onInput?.(controls); sendElapsed %= 0.05; }
     trailElapsed += dt;
@@ -243,7 +256,7 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
       if (p.boosting && trailElapsed > 0.038 && !reducedMotion) particles.emit(p.x - Math.sin(p.angle), p.y + 0.35, p.z - Math.cos(p.angle), '#d8ffeb', 2, true);
     }
     if (trailElapsed > 0.038) trailElapsed = 0;
-    previewRider.root.visible = mode === 'preview' && !snapshot?.players?.length;
+    previewRider.setVisible(mode === 'preview' && !snapshot?.players?.length);
     if (previewRider.root.visible) previewRider.update(previewPlayer, dt, t, reducedMotion);
     for (const [id, bubble] of speech) {
       if (now > bubble.expires) { scene.remove(bubble.sprite); bubble.sprite.material.map.dispose(); bubble.sprite.material.dispose(); speech.delete(id); continue; }
