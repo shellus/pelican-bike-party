@@ -70,7 +70,7 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   } catch (error) {
     queueMicrotask(() => onError?.(new Error('无法创建 3D 画面，请开启浏览器硬件加速后刷新。', { cause: error })));
-    return { setSnapshot() {}, setMode() {}, setProfile() {}, setSettings() {}, setTouchInput() {}, setInputEnabled() {}, playEvent() {}, toggleOverview() { return false; }, dispose() {} };
+    return { setSnapshot() {}, setMode() {}, setProfile() {}, setSettings() {}, setTouchInput() {}, setInputEnabled() {}, unlockAudio() {}, playEvent() {}, toggleOverview() { return false; }, dispose() {} };
   }
   const canvas = renderer.domElement;
   canvas.className = 'world-canvas'; canvas.setAttribute('aria-label', '鹈鹕小岛 3D 游戏世界');
@@ -79,16 +79,16 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.98;
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#9bd9dc');
   scene.fog = new THREE.Fog('#9bd9dc', 200, 460);
   const mat = createMaterials();
-  const hemisphere = new THREE.HemisphereLight('#fff8df', '#62828a', 2.6); scene.add(hemisphere);
-  const sunlight = new THREE.DirectionalLight('#ffedcd', 3.6); sunlight.position.set(-44, 82, 35); scene.add(sunlight);
+  const hemisphere = new THREE.HemisphereLight('#fff8df', '#62828a', 1.6); scene.add(hemisphere);
+  const sunlight = new THREE.DirectionalLight('#ffedcd', 2.8); sunlight.position.set(-44, 82, 35); scene.add(sunlight);
   sunlight.castShadow = true; sunlight.shadow.mapSize.set(2048, 2048);
   Object.assign(sunlight.shadow.camera, { left: -82, right: 82, top: 72, bottom: -72, near: 1, far: 220 });
   sunlight.shadow.bias = -0.00045; sunlight.shadow.normalBias = 0.04;
-  const fill = new THREE.DirectionalLight('#b1e9ed', 0.6); fill.position.set(40, 25, -40); scene.add(fill);
+  const fill = new THREE.DirectionalLight('#b1e9ed', 0.45); fill.position.set(40, 25, -40); scene.add(fill);
   const island = createIsland(scene, mat), particles = createParticles(scene), sound = createSound();
   const camera = new THREE.OrthographicCamera(-100, 100, 70, -70, 0.1, 700);
   const focus = new THREE.Vector3(0, 0, 0), desiredFocus = new THREE.Vector3();
@@ -112,6 +112,7 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
     keys.clear(); touch = { ...ZERO };
     if (mode === 'play') onInput?.({ ...ZERO });
   }
+  function visibilityChanged() { clearInput(); previousTime = 0; }
   function inputBlocked() {
     return !inputEnabled || !!document.activeElement?.closest?.(BLOCKED_TARGET) || !!document.querySelector('[role="dialog"][data-state="open"]');
   }
@@ -143,7 +144,7 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
   function toggleOverview() { overview = !overview; onAction?.('overview', overview); return overview; }
   function contextLost(event) { event.preventDefault(); cancelAnimationFrame(frame); clearInput(); onError?.(new Error('3D 画面连接已中断，请刷新页面重新进入。')); }
   window.addEventListener('keydown', keyDown); window.addEventListener('keyup', keyUp); window.addEventListener('blur', clearInput);
-  document.addEventListener('visibilitychange', clearInput);
+  document.addEventListener('visibilitychange', visibilityChanged);
   canvas.addEventListener('wheel', wheel, { passive: false }); canvas.addEventListener('pointerdown', pointerDown);
   canvas.addEventListener('pointermove', pointerMove); canvas.addEventListener('pointerup', pointerUp); canvas.addEventListener('pointercancel', pointerUp);
   canvas.addEventListener('webglcontextlost', contextLost);
@@ -172,9 +173,10 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
     for (const player of next.players || []) {
       ids.add(player.id);
       let entry = riders.get(player.id);
-      if (entry && (entry.profile !== `${player.species}:${player.color}:${player.name}`)) { entry.view.dispose(); riders.delete(player.id); entry = null; }
+      const profileSignature = `${player.species}:${player.color}:${player.name}:${player.connected !== false}`;
+      if (entry && entry.profile !== profileSignature) { entry.view.dispose(); riders.delete(player.id); entry = null; }
       if (!entry) {
-        entry = { view: createRider(scene, player, mat), rendered: { ...player }, previous: { ...player }, target: { ...player }, stamp: now, profile: `${player.species}:${player.color}:${player.name}` };
+        entry = { view: createRider(scene, player, mat), rendered: { ...player }, previous: { ...player }, target: { ...player }, stamp: now, profile: profileSignature };
         riders.set(player.id, entry);
       }
       entry.previous = { ...entry.rendered }; entry.target = { ...player }; entry.stamp = now;
@@ -209,9 +211,9 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
     }
     if (settings.theme && settings.theme !== targetTheme) {
       targetTheme = settings.theme;
-      hemisphere.intensity = targetTheme === 'dark' ? 1.8 : 2.6;
-      sunlight.intensity = targetTheme === 'dark' ? 2.5 : 3.6;
-      renderer.toneMappingExposure = targetTheme === 'dark' ? 0.88 : 1.2;
+      hemisphere.intensity = targetTheme === 'dark' ? 1.25 : 1.6;
+      sunlight.intensity = targetTheme === 'dark' ? 1.9 : 2.8;
+      renderer.toneMappingExposure = targetTheme === 'dark' ? 0.82 : 0.98;
     }
   }
   function playEvent(event) {
@@ -234,12 +236,21 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
   function animate(now) {
     if (disposed) return;
     frame = requestAnimationFrame(animate);
-    const dt = Math.min(0.05, Math.max(0.001, (now - (previousTime || now - 16.7)) / 1000)); previousTime = now;
+    if (document.hidden) { previousTime = 0; return; }
+    // Visual smoothing follows actual elapsed time even on a slow GPU. Physics
+    // consumes the same bounded interval in small steps instead of losing time.
+    const dt = Math.min(0.25, Math.max(0.001, (now - (previousTime || now - 16.7)) / 1000)); previousTime = now;
     const t = now / 1000;
     const controls = input();
     if (mode === 'play' && predicted) {
       if (inCountdown() && latestLocal) Object.assign(predicted, latestLocal, { vx: 0, vy: 0, vz: 0, _jumpDown: false });
-      else stepPlayer(predicted, controls, dt);
+      else {
+        let remaining = dt;
+        while (remaining > 0.000001) {
+          const step = Math.min(remaining, 1 / 30);
+          stepPlayer(predicted, controls, step); remaining -= step;
+        }
+      }
     }
     sendElapsed += dt;
     if (mode === 'play' && sendElapsed >= 0.05) { onInput?.(controls); sendElapsed %= 0.05; }
@@ -285,13 +296,17 @@ export function createWorld(container, { onInput, onReady, onError, onAction } =
   frame = requestAnimationFrame(animate);
   return {
     setSnapshot, setMode, setProfile, setSettings, playEvent, toggleOverview,
+    unlockAudio() { sound.unlock(); },
     setInputEnabled(value) { inputEnabled = !!value; if (!inputEnabled) clearInput(); },
-    setTouchInput(value = {}) { touch = { x: clamp(Number(value.x) || 0, -1, 1), z: clamp(Number(value.z) || 0, -1, 1), boost: !!value.boost, jump: !!value.jump }; },
+    setTouchInput(value = {}) {
+      touch = { x: clamp(Number(value.x) || 0, -1, 1), z: clamp(Number(value.z) || 0, -1, 1), boost: !!value.boost, jump: !!value.jump };
+      if (Math.hypot(touch.x, touch.z) > 0.05 || touch.boost || touch.jump) sound.unlock();
+    },
     dispose() {
       if (disposed) return;
       clearInput(); disposed = true; cancelAnimationFrame(frame); resizeObserver.disconnect(); sound.dispose();
       window.removeEventListener('keydown', keyDown); window.removeEventListener('keyup', keyUp); window.removeEventListener('blur', clearInput);
-      document.removeEventListener('visibilitychange', clearInput);
+      document.removeEventListener('visibilitychange', visibilityChanged);
       canvas.removeEventListener('wheel', wheel); canvas.removeEventListener('pointerdown', pointerDown); canvas.removeEventListener('pointermove', pointerMove);
       canvas.removeEventListener('pointerup', pointerUp); canvas.removeEventListener('pointercancel', pointerUp); canvas.removeEventListener('webglcontextlost', contextLost);
       disposeTree(scene); mat.dispose(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove();
