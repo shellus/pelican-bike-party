@@ -21,7 +21,9 @@ STORY: 打开页面先看见小岛与在线人数，点击开骑，镜头跟随�
 
 FIRST VIEWPORT: 桌面全屏海岛置于画面偏右，左侧名称、两行标题、开始骑行与可选角色；游玩时只保留四周 HUD。触屏以全高画面、下方摇杆和动作键保证可操作。
 
-FORM: 海边模型游乐岛。方向种子 faa9cdc3，执行方向采用模型游乐场的空间关系；用户后续明确的紧凑十人开放世界与无成长约束优先于最初竞速设想。无批准的位图效果稿，代码直接构建。
+FORM: 海边模型游乐岛，执行方向采用模型游乐场的空间关系；用户明确的紧凑十人开放世界与无成长约束优先于最初竞速设想。无批准的位图效果稿，代码直接构建。
+
+流程证据边界：此前记录的方向种子 `faa9cdc3` 缺少可核验的原始输出，独立 QUALITY BAR 卡也未保存，不据此宣称已核验方向抽取或用户批准记录。可复核依据是用户明确的点击即玩、最多十人、紧凑开放世界与无成长赛季约束，以及本文件的代码直建决定。视觉审查依据为上述契约、实际源码及桌面入口/游玩与移动入口/游玩/选角五张有效截图；不外推到未提供的质量卡标准。
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
