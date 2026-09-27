@@ -258,6 +258,9 @@ export function createIsland(scene, mat) {
     const text = label(i === 0 ? '环岛挑战 · 出发' : `${i + 1}`, { width: i === 0 ? 7 : 2.1, height: 1.2 }); text.position.y = 5.4; group.add(text);
     return { group, arch, text };
   });
+  const nextGateLabel = label('下一站 ↓', { width: 6, height: 1.45, background: '#ffe1a0', color: '#694927' });
+  nextGateLabel.visible = false; root.add(nextGateLabel);
+  let nextGateIndex = -1;
   const ball = new THREE.Group(); root.add(ball);
   sphere(ball, mat('#fff9dd'), 0, 0, 0, 0.9);
   const ballBand = mesh(ball, new THREE.TorusGeometry(0.87, 0.045, 6, 20), mat(C.coral)); ballBand.rotation.x = 0.8;
@@ -266,11 +269,18 @@ export function createIsland(scene, mat) {
   let latest = null;
   return {
     root,
-    setSnapshot(snapshot) {
+    setSnapshot(snapshot, myId) {
       latest = snapshot;
       for (const f of snapshot.feathers || []) if (feathers.has(f.id)) feathers.get(f.id).visible = f.active !== false;
-      const active = snapshot.challenge?.phase === 'racing' || snapshot.challenge?.phase === 'countdown';
-      for (const gate of gates) gate.arch.material = mat(active ? C.yellow : C.mint);
+      const participant = snapshot.challenge?.participants?.find(p => p.id === myId);
+      nextGateIndex = snapshot.challenge?.phase === 'racing' && participant && !participant.finishedAt && Number.isInteger(participant.nextCheckpoint)
+        ? participant.nextCheckpoint % CHECKPOINTS.length : -1;
+      gates.forEach((gate, i) => { gate.arch.material = mat(i === nextGateIndex ? C.yellow : i === 0 ? C.coral : C.mint); });
+      nextGateLabel.visible = nextGateIndex >= 0;
+      if (nextGateIndex >= 0) {
+        const p = CHECKPOINTS[nextGateIndex];
+        nextGateLabel.position.set(p.x, groundHeight(p.x, p.z) + 7.05, p.z);
+      }
     },
     update(t, dt, reducedMotion) {
       for (const [i, boat] of boats.entries()) { boat.rotation.z = reducedMotion ? 0 : Math.sin(t * 0.8 + i) * 0.04; boat.position.y = -0.25 + Math.sin(t + i) * 0.07; }
@@ -280,6 +290,10 @@ export function createIsland(scene, mat) {
         drop.mesh.position.set(Math.cos(drop.a) * d, 3.5 + Math.sin(phase * Math.PI) * 1.3 - phase * 2.6, Math.sin(drop.a) * d);
       }
       if (!reducedMotion) windmill.rotation.z = -t * 0.25;
+      if (nextGateIndex >= 0) {
+        const p = CHECKPOINTS[nextGateIndex];
+        nextGateLabel.position.y = groundHeight(p.x, p.z) + 7.05 + (reducedMotion ? 0 : Math.sin(t * 3) * 0.14);
+      }
       if (latest?.ball) {
         const b = latest.ball, blend = 1 - Math.exp(-12 * dt);
         ball.position.lerp(new THREE.Vector3(b.x, b.y ?? 0.85, b.z), blend);
