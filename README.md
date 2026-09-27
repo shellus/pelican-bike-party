@@ -26,6 +26,7 @@ npm run prod
 
 - [操作与游玩方式](docs/play.md)
 - [网络、模拟与会话架构](docs/architecture.md)
+- [配色、字体与控件设计规范](DESIGN.md)
 - [验证命令与运行边界](docs/validation.md)
 - [已知限制与后续工作](docs/known-gaps.md)
 
