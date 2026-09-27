@@ -106,6 +106,7 @@ export function createRider(scene, player, mat, { preview = false } = {}) {
       if (lastAir && !p.airborne) emit?.(p.x, p.y + 0.1, p.z, C.sand, 9);
       lastAir = p.airborne;
     },
+    setVisible(visible) { root.visible = visible; shadow.visible = visible; },
     setLabelVisible(visible) { nameTag.visible = visible; },
     dispose() { scene.remove(root, shadow); shadow.geometry.dispose(); shadow.material.dispose(); nameTag.material.map.dispose(); nameTag.material.dispose(); root.traverse(o => o.geometry?.dispose()); },
   };
